@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-banner text-center position-relative overflow-hidden mb-5">
+    <div class="container position-relative" style="z-index: 2;">
+        <h1 class="display-4 fw-bold mb-4">Empower Your Exam Preparation</h1>
+        <p class="lead mb-4 opacity-75">Access thousands of past papers, mock tests, and answer keys for SSC, UPSC, CA, and more.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#" class="btn btn-light btn-lg px-5 rounded-pill fw-semibold">Browse Papers</a>
+            <a href="#" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-semibold">Upload Notes</a>
+        </div>
+    </div>
+    <!-- Decorative background elements -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent); z-index: 1;"></div>
+</div>
+
+<!-- Popular Categories -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold m-0"><i class="bi bi-grid-fill text-primary me-2"></i> Popular Categories</h3>
+        <a href="#" class="text-decoration-none">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+        {% for category in categories %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="#" class="text-decoration-none text-body">
+                <div class="glass-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center">
+                    <div class="display-5 text-primary mb-3"><i class="bi bi-folder2-open"></i></div>
+                    <h5 class="fw-semibold">{{ category.name }}</h5>
+                    <small class="text-muted">{{ category.papers.count }} Papers</small>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info border-0 glass-card">No categories found. Admin can add them.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Latest Papers -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold m-0"><i class="bi bi-clock-history text-primary me-2"></i> Recent Uploads</h3>
+    </div>
+    <div class="row g-4">
+        {% for paper in latest_papers %}
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card p-0 h-100 overflow-hidden d-flex flex-column">
+                <div class="bg-primary text-white p-3 d-flex justify-content-between align-items-center">
+                    <span class="badge bg-light text-primary">{{ paper.category.name }}</span>
+                    <small><i class="bi bi-calendar3"></i> {{ paper.year|default:"N/A" }}</small>
+                </div>
+                <div class="p-4 flex-grow-1">
+                    <h5 class="fw-bold mb-3">{{ paper.title }}</h5>
+                    <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+                        <span><i class="bi bi-eye"></i> {{ paper.view_count }}</span>
+                        <span><i class="bi bi-download"></i> {{ paper.download_count }}</span>
+                        <span><i class="bi bi-bar-chart"></i> {{ paper.difficulty }}</span>
+                    </div>
+                </div>
+                <div class="p-3 border-top d-flex justify-content-between align-items-center bg-light bg-opacity-10">
+                    <small class="text-muted">By {{ paper.uploaded_by.username|default:"Admin" }}</small>
+                    <a href="#" class="btn btn-sm btn-primary rounded-pill px-3">View Paper</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info border-0 glass-card">No papers found.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

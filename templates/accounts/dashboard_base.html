@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Get Education{% endblock %}
+{% block content %}
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 mb-4">
+        <div class="glass-card p-4 h-100">
+            <div class="text-center mb-4">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="rounded-circle mb-2" width="100" height="100" style="object-fit: cover;">
+                {% else %}
+                    <div class="bg-primary text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-2" style="width: 100px; height: 100px; font-size: 2rem;">
+                        {{ user.username|make_list|first|upper }}
+                    </div>
+                {% endif %}
+                <h5 class="fw-bold mb-0">{{ user.username }}</h5>
+                <small class="text-muted">{{ user.email }}</small>
+            </div>
+            <div class="nav flex-column nav-pills gap-2">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-house-door me-2"></i> Dashboard Home</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'my_uploads' %}active{% endif %}" href="{% url 'my_uploads' %}"><i class="bi bi-cloud-arrow-up me-2"></i> My Uploads</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'upload_paper' %}active{% endif %}" href="{% url 'upload_paper' %}"><i class="bi bi-plus-circle me-2"></i> Upload New Paper</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'saved_papers' %}active{% endif %}" href="{% url 'saved_papers' %}"><i class="bi bi-bookmark me-2"></i> Saved Papers</a>
+                <hr>
+                <a class="nav-link text-danger" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div class="col-md-9">
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

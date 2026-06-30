@@ -1,0 +1,44 @@
+{% extends 'accounts/dashboard_base.html' %}
+{% block dashboard_content %}
+<div class="glass-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold mb-0">My Uploads</h3>
+        <a href="{% url 'upload_paper' %}" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg me-1"></i> Upload</a>
+    </div>
+    
+    <div class="row g-4">
+        {% for paper in papers %}
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0 d-flex justify-content-between align-items-start">
+                    <span class="badge bg-light text-dark border">{{ paper.category.name }}</span>
+                    {% if paper.status == 'APPROVED' %}
+                        <span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle me-1"></i> Approved</span>
+                    {% elif paper.status == 'PENDING' %}
+                        <span class="badge bg-warning-subtle text-warning"><i class="bi bi-hourglass me-1"></i> Pending</span>
+                    {% else %}
+                        <span class="badge bg-danger-subtle text-danger"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ paper.title }}</h5>
+                    <p class="card-text text-muted small mb-3">
+                        <i class="bi bi-calendar3 me-1"></i> Uploaded on {{ paper.upload_date|date:"M d, Y" }}
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-primary">View</a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-cloud-arrow-up display-1 text-muted opacity-25 mb-3 d-block"></i>
+            <h5 class="text-muted">No uploads found.</h5>
+            <p class="text-muted small">Share your notes and papers with the community.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
